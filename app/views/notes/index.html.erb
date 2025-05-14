@@ -1,0 +1,81 @@
+<h1><%= t('.title', default: 'Notes') %></h1>
+
+<%= form_with(url: notes_path, method: :get, local: true, data: { turbo_frame: "notes_list", turbo_action: "advance" }) do |form| %>
+  <div class="field-group">
+    <div class="field">
+      <%= form.label :priority_filter, t('.priority_filter_label', default: "Filter by priority:") %>
+      <%= form.select :priority_filter,
+                      options_for_select([
+                                           [t('.all_options', default: "All"), ""],
+                                           ["1 (" + t('activerecord.attributes.note.priorities.highest', default: 'Highest') + ")", 1],
+                                           ["2", 2], ["3", 3], ["4", 4],
+                                           ["5 (" + t('activerecord.attributes.note.priorities.lowest', default: 'Lowest') + ")", 5]
+                                         ], params[:priority_filter]) %>
+    </div>
+    <div class="field">
+      <%= form.label :category_id_filter, t('.category_filter_label', default: "Filter by category:") %>
+      <%= form.select :category_id_filter,
+                      options_from_collection_for_select(Category.all.order(:name), :id, :name, params[:category_id_filter]),
+                      include_blank: t('.all_options', default: "All") %>
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field">
+      <%= form.label :sort_by, t('.sort_by_label', default: "Sort by:") %>
+      <%= form.select :sort_by,
+                      options_for_select([
+                                           [t('activerecord.attributes.note.title', default: 'Title'), 'title'],
+                                           [t('activerecord.attributes.note.priority', default: 'Priority'), 'priority'],
+                                           [t('activerecord.attributes.note.created_at', default: 'Creation Date'), 'created_at'],
+                                           [t('activerecord.attributes.note.updated_at', default: 'Update Date'), 'updated_at']
+                                         ], params[:sort_by]) %>
+    </div>
+    <div class="field">
+      <%= form.label :sort_direction, t('.sort_direction_label', default: "Direction:") %>
+      <%= form.select :sort_direction,
+                      options_for_select([
+                                           [t('.ascending', default: 'Ascending'), 'asc'],
+                                           [t('.descending', default: 'Descending'), 'desc']
+                                         ], params[:sort_direction]) %>
+    </div>
+  </div>
+  <%= form.submit t('.filter_button', default: "Apply Filters & Sort") %>
+  <%= link_to t('.clear_filters_button', default: "Clear All"), notes_path %>
+<% end %>
+<hr>
+
+<% if @user_total_priority_sum %>
+  <p>
+    <%= t('.total_priority_sum_label', default: "Celková suma priorit tvých poznámek:") %>
+    <%= @user_total_priority_sum %>
+  </p>
+<% end %>
+
+<% if @pagy %>
+  <p>
+    <%# <%= t('.total_notes_count_label', default: "Celkem nalezeno poznámek:") %>
+    <%# <%= @pagy.count %>
+    <%# Použijeme raději pagy_info, které je komplexnější %>
+    <%== pagy_info(@pagy) if @pagy.count > 0 %>
+  </p>
+<% end %>
+
+<div id="notes">
+  <% if @notes.any? %>
+    <% @notes.each do |note| %>
+      <%= render note %>
+      <p>
+        <%= link_to t('notes.show.show_this_note', default: "Show this note"), note %>
+      </p>
+      <hr>
+    <% end %>
+  <% else %>
+    <p><%= t('.no_notes_found', default: "No notes found.") %></p>
+  <% end %>
+</div>
+
+<div class="pagy-navigation">
+  <%== pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
+</div>
+
+<%= link_to t('.new_note', default: "New note"), new_note_path %>

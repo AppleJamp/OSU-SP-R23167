@@ -1,0 +1,33 @@
+<%# app/views/notes/_note.html.erb %>
+<div id="<%= dom_id note %>">
+  <p>
+    <strong><%= Note.human_attribute_name(:title) %>:</strong>
+    <%= note.title %>
+  </p>
+
+  <p>
+    <strong><%= Note.human_attribute_name(:priority) %>:</strong>
+    <%= note.priority %>
+  </p>
+
+  <p>
+    <strong><%= Note.human_attribute_name(:user) %>:</strong>
+    <%= note.user.name || note.user.email %> <%# Toto by způsobilo N+1 bez .includes(:user) %>
+  </p>
+
+  <% if note.categories.any? %>
+    <p>
+      <strong><%= Note.human_attribute_name(:categories) %>:</strong>
+      <%= note.categories.map(&:name).join(', ') %> <%# Toto by způsobilo N+1 bez .includes(:categories) %>
+    </p>
+  <% end %>
+
+  <% if note.tags.any? %>
+    <p>
+      <strong><%= Note.human_attribute_name(:tags) %>:</strong>
+      <%= note.tags.map(&:name).join(', ') %> <%# Toto by způsobilo N+1 bez .includes(:tags) %>
+    </p>
+  <% end %>
+
+  <%# Můžeš přidat i zobrazení obsahu, připomínek, příloh atd. %>
+</div>

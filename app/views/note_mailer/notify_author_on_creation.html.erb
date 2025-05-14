@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+</head>
+<body>
+<h1>Ahoj <%= @user.name || @user.email %>,</h1>
+<p>
+  Právě jsi úspěšně vytvořil(a) novou poznámku s názvem: <strong><%= @note.title %></strong>.
+</p>
+<p>
+  Obsah poznámky:
+</p>
+<div>
+  <%= @note.content %> <%# ActionText obsah se vykreslí správně %>
+</div>
+<p>
+  Děkujeme, že používáš naši aplikaci!
+</p>
+</body>
+</html>

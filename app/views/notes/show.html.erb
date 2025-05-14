@@ -1,0 +1,42 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @note %> <%# Vykreslí _note.html.erb parciálu %>
+
+<div>
+  <strong>Content:</strong>
+  <%= @note.content %> <%# ActionText se vykreslí správně %>
+</div>
+
+<% if @note.attachments.attached? %>
+  <div>
+    <strong>Attachments:</strong>
+    <ul>
+      <% @note.attachments.each do |attachment| %>
+        <li>
+          <%= link_to attachment.filename, url_for(attachment), target: "_blank" %>
+          (<%= number_to_human_size(attachment.byte_size) %>)
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<% if @note.reminders.any? %>
+  <div>
+    <strong>Reminders:</strong>
+    <ul>
+      <% @note.reminders.each do |reminder| %>
+        <li>
+          <%= reminder.remind_at.strftime("%d.%m.%Y %H:%M") if reminder.remind_at %>
+          - <%= reminder.description %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div>
+  <%= link_to "Edit this note", edit_note_path(@note) %> |
+  <%= link_to "Back to notes", notes_path %>
+  <%= button_to "Destroy this note", @note, method: :delete, data: { confirm: 'Are you sure?' } %>
+</div>

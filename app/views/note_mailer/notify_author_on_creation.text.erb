@@ -1,0 +1,8 @@
+Ahoj <%= @user.name || @user.email %>,
+
+Právě jsi úspěšně vytvořil(a) novou poznámku s názvem: <%= @note.title %>.
+
+Obsah poznámky:
+<%= @note.content.to_plain_text %> <%# Pro textovou verzi je lepší převést ActionText na plain text %>
+
+Děkujeme, že používáš naši aplikaci!

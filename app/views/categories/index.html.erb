@@ -1,0 +1,33 @@
+<p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p> <%# Přidáno pro zobrazení alertů, např. při neúspěšném smazání %>
+
+<h1><%= t('activerecord.models.category.other', default: 'Categories') %></h1>
+
+<div id="categories">
+  <% @categories.each do |category| %>
+    <%= render category %> <%# Předpokládá parciálu _category.html.erb %>
+    <p>
+      <%= link_to t('categories.show_this_category', default: "Show this category"), category %>
+    </p>
+  <% end %>
+</div>
+
+<%# Ve view app/views/notes/index.html.erb, poblíž paginace %>
+<% if @pagy %>
+  <p>
+    <%= t('.total_notes_count_label', default: "Celkem nalezeno poznámek:") %>
+    <%= @pagy.count %>
+  </p>
+  <%# Nebo použij vestavěný helper od Pagy, který umí i rozsahy "Zobrazeno X-Y z Z" %>
+  <%# <%== pagy_info(@pagy) %>
+<% end %>
+
+<%# Přidání navigačních odkazů pro Pagy %>
+<div class="pagy-navigation">
+  <%== pagy_nav(@pagy) if @pagy && @pagy.pages > 1 %>
+</div>
+
+<%# Odkaz na vytvoření nové kategorie, pouze pokud má uživatel oprávnění %>
+<% if policy(Category).new? %>
+  <%= link_to t('categories.new_category', default: "New category"), new_category_path %>
+<% end %>

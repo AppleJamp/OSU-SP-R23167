@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  remind_at: 2025-05-14 16:11:51
+  description: MyString
+  note: one
+
+two:
+  remind_at: 2025-05-14 16:11:51
+  description: MyString
+  note: two
